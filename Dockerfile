@@ -3,7 +3,7 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY . .
-RUN npm build
+RUN npm run build
 #Production build stage
 FROM nginx:alpine
 COPY --from=builder /app/dist /usr/share/nginx/html
